@@ -1,0 +1,249 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@font-face {
+  font-family: "Bricolage Grotesque";
+  src: url("/assets/fonts/BricolageGrotesque[opsz,wdth,wght].woff2")
+    format("woff2");
+  font-weight: 100 900;
+  font-style: normal;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: "Cabinet Grotesk";
+  src: url("/assets/fonts/CabinetGrotesk-Variable.woff2") format("woff2");
+  font-weight: 100 900;
+  font-style: normal;
+  font-display: swap;
+}
+
+@layer base {
+  :root {
+    --radius: 0.75rem;
+
+    /* Indian color palette - saffron, deep ochre, India green */
+    --saffron: 0.75 0.2 55;
+    --gold: 0.82 0.18 80;
+    --india-green: 0.58 0.2 150;
+    --crimson: 0.58 0.24 20;
+    --deep-orange: 0.68 0.22 45;
+
+    /* Dark theme */
+    --background: 0.07 0.01 270;
+    --foreground: 0.96 0.01 80;
+    --card: 0.1 0.01 270;
+    --card-foreground: 0.96 0.01 80;
+    --popover: 0.12 0.01 270;
+    --popover-foreground: 0.96 0.01 80;
+    --primary: 0.75 0.2 55;
+    --primary-foreground: 0.07 0.01 270;
+    --secondary: 0.15 0.02 270;
+    --secondary-foreground: 0.9 0.01 80;
+    --muted: 0.14 0.01 270;
+    --muted-foreground: 0.55 0.02 270;
+    --accent: 0.58 0.2 150;
+    --accent-foreground: 0.07 0.01 270;
+    --destructive: 0.58 0.24 20;
+    --destructive-foreground: 0.96 0.01 80;
+    --border: 0.96 0 0 / 10%;
+    --input: 0.96 0 0 / 12%;
+    --ring: 0.75 0.2 55;
+    --chart-1: 0.75 0.2 55;
+    --chart-2: 0.82 0.18 80;
+    --chart-3: 0.58 0.2 150;
+    --chart-4: 0.58 0.24 20;
+    --chart-5: 0.65 0.18 200;
+    --sidebar: 0.09 0.01 270;
+    --sidebar-foreground: 0.96 0.01 80;
+    --sidebar-primary: 0.75 0.2 55;
+    --sidebar-primary-foreground: 0.07 0.01 270;
+    --sidebar-accent: 0.14 0.01 270;
+    --sidebar-accent-foreground: 0.96 0.01 80;
+    --sidebar-border: 0.96 0 0 / 10%;
+    --sidebar-ring: 0.75 0.2 55;
+
+    --surface: 0.11 0.01 270;
+    --void: 0.06 0.01 270;
+  }
+
+  html {
+    color-scheme: dark;
+  }
+
+  * {
+    @apply border-border;
+  }
+
+  body {
+    @apply bg-void text-foreground;
+    font-family: "Cabinet Grotesk", sans-serif;
+    overflow: hidden;
+    user-select: none;
+  }
+
+  h1,
+  h2,
+  h3,
+  h4 {
+    font-family: "Bricolage Grotesque", sans-serif;
+    font-weight: 800;
+  }
+}
+
+@layer utilities {
+  /* OM glow */
+  .om-glow {
+    text-shadow: 0 0 20px oklch(0.75 0.2 55 / 0.9), 0 0 40px
+      oklch(0.75 0.2 55 / 0.6), 0 0 80px oklch(0.82 0.18 80 / 0.4);
+    animation: om-pulse 3s ease-in-out infinite;
+  }
+
+  @keyframes om-pulse {
+    0%,
+    100% {
+      text-shadow: 0 0 20px oklch(0.75 0.2 55 / 0.9), 0 0 40px
+        oklch(0.75 0.2 55 / 0.6), 0 0 80px oklch(0.82 0.18 80 / 0.4);
+    }
+    50% {
+      text-shadow: 0 0 30px oklch(0.82 0.18 80 / 1), 0 0 60px
+        oklch(0.75 0.2 55 / 0.8), 0 0 120px oklch(0.82 0.18 80 / 0.5);
+    }
+  }
+
+  .saffron-glow {
+    box-shadow: 0 0 20px oklch(0.75 0.2 55 / 0.4);
+  }
+
+  .btn-saffron {
+    background: linear-gradient(135deg, oklch(0.75 0.2 55), oklch(0.68 0.22 45));
+    color: oklch(0.07 0.01 270);
+    font-weight: 800;
+    letter-spacing: 0.05em;
+    transition: all 0.15s ease;
+  }
+
+  .btn-saffron:hover {
+    background: linear-gradient(135deg, oklch(0.82 0.18 80), oklch(0.75 0.2 55));
+    box-shadow: 0 0 24px oklch(0.75 0.2 55 / 0.5);
+    transform: translateY(-1px);
+  }
+
+  .btn-saffron:active {
+    transform: translateY(0px) scale(0.98);
+  }
+
+  .btn-green {
+    background: linear-gradient(
+      135deg,
+      oklch(0.58 0.2 150),
+      oklch(0.5 0.18 150)
+    );
+    color: white;
+    font-weight: 700;
+    transition: all 0.15s ease;
+  }
+
+  .btn-green:hover {
+    background: linear-gradient(
+      135deg,
+      oklch(0.65 0.22 150),
+      oklch(0.58 0.2 150)
+    );
+    box-shadow: 0 0 20px oklch(0.58 0.2 150 / 0.4);
+    transform: translateY(-1px);
+  }
+
+  .card-indian {
+    background: oklch(0.1 0.02 270);
+    border: 1px solid oklch(0.75 0.2 55 / 0.2);
+    box-shadow: 0 4px 20px oklch(0 0 0 / 0.4);
+  }
+
+  .card-indian:hover {
+    border-color: oklch(0.75 0.2 55 / 0.5);
+    box-shadow: 0 6px 30px oklch(0.75 0.2 55 / 0.15);
+  }
+
+  .card-selected {
+    border-color: oklch(0.75 0.2 55 / 0.9) !important;
+    box-shadow: 0 0 20px oklch(0.75 0.2 55 / 0.3), inset 0 0 20px
+      oklch(0.75 0.2 55 / 0.05) !important;
+  }
+
+  .indian-bg {
+    background: radial-gradient(
+        ellipse at 30% 20%,
+        oklch(0.1 0.04 55 / 0.3) 0%,
+        transparent 60%
+      ),
+      radial-gradient(
+        ellipse at 70% 80%,
+        oklch(0.08 0.03 150 / 0.2) 0%,
+        transparent 60%
+      ), oklch(0.07 0.01 270);
+  }
+
+  .hud-bg {
+    background: oklch(0 0 0 / 0.5);
+    backdrop-filter: blur(8px);
+  }
+
+  @keyframes fade-in {
+    from {
+      opacity: 0;
+      transform: translateY(8px);
+    }
+    to {
+      opacity: 1;
+      transform: translateY(0);
+    }
+  }
+
+  @keyframes slide-up {
+    from {
+      opacity: 0;
+      transform: translateY(20px);
+    }
+    to {
+      opacity: 1;
+      transform: translateY(0);
+    }
+  }
+
+  @keyframes bounce-in {
+    0% {
+      transform: scale(0.7);
+      opacity: 0;
+    }
+    60% {
+      transform: scale(1.05);
+      opacity: 1;
+    }
+    100% {
+      transform: scale(1);
+    }
+  }
+
+  .animate-fade-in {
+    animation: fade-in 0.4s ease-out forwards;
+  }
+  .animate-slide-up {
+    animation: slide-up 0.5s ease-out forwards;
+  }
+  .animate-bounce-in {
+    animation: bounce-in 0.4s ease-out forwards;
+  }
+
+  /* Tricolor stripe */
+  .tricolor-stripe {
+    height: 4px;
+    background: linear-gradient(
+      to right,
+      oklch(0.75 0.2 55) 33.3%,
+      white 33.3% 66.6%,
+      oklch(0.58 0.2 150) 66.6%
+    );
+  }
+}
